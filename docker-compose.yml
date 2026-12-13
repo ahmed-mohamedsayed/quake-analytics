@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-quake_analytics}
+      POSTGRES_USER: ${POSTGRES_USER:-quake}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-quake}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT_HOST:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-quake} -d ${POSTGRES_DB:-quake_analytics}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-quake}:${POSTGRES_PASSWORD:-quake}@db:5432/${POSTGRES_DB:-quake_analytics}
+      INGEST_TOKEN: ${INGEST_TOKEN:-local-dev-token}
+      DEFAULT_WINDOW_DAYS: ${DEFAULT_WINDOW_DAYS:-30}
+      STATION_RADIUS_KM: ${STATION_RADIUS_KM:-500}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  # One-shot loader: docker compose run --rm loader
+  # Loads the station CSV, then two weeks of USGS events.
+  loader:
+    build: .
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-quake}:${POSTGRES_PASSWORD:-quake}@db:5432/${POSTGRES_DB:-quake_analytics}
+      USGS_MIN_MAGNITUDE: ${USGS_MIN_MAGNITUDE:-4.0}
+      USGS_DAYS: ${USGS_DAYS:-14}
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        python -m app.cli stations --file data/stations.csv &&
+        python -m app.cli quakes --days "$${USGS_DAYS}" --min-magnitude "$${USGS_MIN_MAGNITUDE}"
+
+volumes:
+  pgdata:

@@ -1,0 +1,35 @@
+code,name,country,region,latitude,longitude,elevation_m,installed_on
+TOKY,Tokyo Bay,Japan,Japan,35.68,139.77,40,1998-04-12
+SNDI,Sendai,Japan,Japan,38.27,140.87,60,2001-09-03
+SAPP,Sapporo,Japan,Japan,43.06,141.35,25,2005-06-21
+ANCH,Anchorage,United States,Alaska,61.22,-149.90,35,1994-02-08
+FAIR,Fairbanks,United States,Alaska,64.84,-147.72,180,1990-11-30
+SFBR,San Francisco Bay,United States,California,37.77,-122.42,15,1989-10-17
+LOSA,Los Angeles Basin,United States,California,34.05,-118.24,90,1992-06-28
+SEAT,Seattle,United States,Washington,47.61,-122.33,50,2001-02-28
+VANC,Vancouver Island,Canada,British Columbia,48.43,-123.37,20,2003-05-14
+HILO,Hilo,United States,Hawaii,19.72,-155.09,300,2018-05-04
+KONA,Kailua-Kona,United States,Hawaii,19.64,-155.99,30,2019-03-15
+SANT,Santiago,Chile,Chile,-33.45,-70.67,570,1995-03-11
+ANTF,Antofagasta,Chile,Chile,-23.65,-70.40,120,2004-08-02
+LIMA,Lima,Peru,Peru,-12.05,-77.04,150,1997-07-19
+QUIT,Quito,Ecuador,Ecuador,-0.18,-78.47,2850,2000-10-05
+BOGO,Bogota,Colombia,Colombia,4.71,-74.07,2640,1999-01-22
+MEXC,Mexico City,Mexico,Mexico,19.43,-99.13,2240,1985-09-19
+OAXA,Oaxaca,Mexico,Mexico,17.07,-96.72,1550,2006-04-11
+ISTA,Istanbul,Turkey,Turkey,41.01,28.98,40,1999-08-17
+ANKA,Ankara,Turkey,Turkey,39.93,32.86,900,2002-07-03
+TEHR,Tehran,Iran,Iran,35.69,51.39,1200,1990-06-21
+TABR,Tabriz,Iran,Iran,38.08,46.29,1350,2003-12-26
+KATH,Kathmandu,Nepal,Nepal,27.72,85.32,1400,2015-04-25
+ISLA,Islamabad,Pakistan,Pakistan,33.69,73.06,540,2005-10-08
+JAKA,Jakarta,Indonesia,Indonesia,-6.21,106.85,10,2004-12-26
+PADG,Padang,Indonesia,Indonesia,-0.95,100.35,15,2009-09-30
+WELL,Wellington,New Zealand,New Zealand,-41.29,174.78,30,2011-02-22
+CHRI,Christchurch,New Zealand,New Zealand,-43.53,172.63,20,2010-09-04
+ATHE,Athens,Greece,Greece,37.98,23.73,90,1999-09-07
+LAQU,L'Aquila,Italy,Italy,42.35,13.40,720,2009-04-06
+MESS,Messina,Italy,Italy,38.19,15.55,60,1908-12-28
+TAUP,Taupo,New Zealand,New Zealand,-38.68,176.08,380,1995-01-01
+ASWA,Aswan,Egypt,Egypt,24.09,32.90,85,1997-11-22
+CAIR,Cairo,Egypt,Egypt,30.04,31.24,25,1992-10-12
